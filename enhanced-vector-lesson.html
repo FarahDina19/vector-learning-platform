@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Enhanced Vector Addition - Smart Learning</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -12,19 +15,35 @@
         }
 
         :root {
-            --primary-brown: #5a4a42;
-            --primary-gold: #c4a574;
-            --accent-cream: #f5f1ed;
+            /* Stripe-derived tokens (AnimatedWebs style reference, original use) */
+            --color-accent: #533afd;
+            --color-on-accent: #ffffff;
+            --color-ink: #061b31;
+            --color-ink-soft: #50617a;
+            --color-deep: #0d1738;
+            --color-canvas: #f8fafd;
+            --color-surface: #e5edf5;
+            --radius-button: 4px;
+            --font-body: 'Inter', system-ui, 'Segoe UI', 'Helvetica Neue', sans-serif;
+
+            /* Legacy names, mapped onto the tokens so existing rules pick up the new palette */
+            --primary-brown: var(--color-ink);
+            --primary-gold: var(--color-accent);
+            --accent-cream: var(--color-canvas);
+            --accent-dark-brown: var(--color-deep);
+            --accent-light-tan: var(--color-surface);
+            --text-dark: var(--color-ink);
+            --text-muted: var(--color-ink-soft);
+            --white: #ffffff;
+            --success-gold: var(--color-accent);
             --success-green: #27ae60;
             --error-red: #e74c3c;
             --warning-orange: #f39c12;
             --info-blue: #3498db;
-            --text-dark: #2c2420;
-            --text-muted: #6b6159;
         }
 
         body {
-            font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+            font-family: var(--font-body);
             background: var(--accent-cream);
             color: var(--text-dark);
             line-height: 1.6;
@@ -264,12 +283,12 @@
         }
 
         .btn-primary {
-            background: var(--primary-brown);
-            color: white;
+            background: var(--color-accent);
+            color: var(--color-on-accent);
         }
 
         .btn-primary:hover {
-            background: var(--primary-brown);
+            background: var(--color-accent);
             transform: translateY(-2px);
             box-shadow: 0 4px 12px rgba(90, 74, 66, 0.2);
         }

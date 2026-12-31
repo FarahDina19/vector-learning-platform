@@ -6,6 +6,9 @@
     <meta name="description" content="VECTOR Interactive Learning Platform - Learn vectors through interactive visualizations and step-by-step problem solving">
     <title>VECTOR - Learning Platform</title>
     
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -14,19 +17,31 @@
         }
 
         :root {
-            --primary-brown: #5a4a42;
-            --primary-gold: #c4a574;
-            --accent-cream: #f5f1ed;
-            --accent-dark-brown: #3d2817;
-            --accent-light-tan: #e8dcc8;
-            --text-dark: #2c2420;
-            --text-muted: #6b6159;
+            /* Stripe-derived tokens (AnimatedWebs style reference, original use) */
+            --color-accent: #533afd;
+            --color-on-accent: #ffffff;
+            --color-ink: #061b31;
+            --color-ink-soft: #50617a;
+            --color-deep: #0d1738;
+            --color-canvas: #f8fafd;
+            --color-surface: #e5edf5;
+            --radius-button: 4px;
+            --font-body: 'Inter', system-ui, 'Segoe UI', 'Helvetica Neue', sans-serif;
+
+            /* Legacy names, mapped onto the tokens so existing rules pick up the new palette */
+            --primary-brown: var(--color-ink);
+            --primary-gold: var(--color-accent);
+            --accent-cream: var(--color-canvas);
+            --accent-dark-brown: var(--color-deep);
+            --accent-light-tan: var(--color-surface);
+            --text-dark: var(--color-ink);
+            --text-muted: var(--color-ink-soft);
             --white: #ffffff;
-            --success-gold: #d4af37;
+            --success-gold: var(--color-accent);
         }
 
         body {
-            font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+            font-family: var(--font-body);
             background: var(--accent-cream);
             color: var(--text-dark);
             min-height: 100vh;
@@ -105,7 +120,7 @@
         .learning-path h3 { font-size: 16px; font-weight: 600; margin-bottom: 20px; color: var(--primary-brown); text-transform: uppercase; letter-spacing: 1px; }
         .learning-path ol { margin-left: 25px; }
         .learning-path li { margin-bottom: 14px; color: var(--text-dark); line-height: 1.8; font-size: 14px; }
-        .cta-button { display: inline-flex; align-items: center; gap: 12px; padding: 16px 40px; background: var(--primary-brown); color: var(--primary-gold); border: 2px solid var(--primary-brown); text-decoration: none; font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; transition: all 0.3s ease; margin-top: 20px; }
+        .cta-button { display: inline-flex; align-items: center; gap: 12px; padding: 16px 40px; background: var(--color-accent); color: var(--color-on-accent); border: 2px solid var(--primary-brown); text-decoration: none; font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; transition: all 0.3s ease; margin-top: 20px; }
         .cta-button:hover { background: transparent; color: var(--primary-brown); border-color: var(--primary-brown); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12); }
         .cta-button::after { content: '→'; font-size: 16px; }
         .difficulty-badge { display: inline-block; padding: 6px 14px; border-radius: 0; font-size: 10px; font-weight: 600; margin-right: 10px; margin-top: 15px; text-transform: uppercase; letter-spacing: 0.5px; border-left: 2px solid; }
@@ -129,7 +144,7 @@
         .diff-selector { display: flex; gap: 8px; }
         .diff-button { padding: 8px 16px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; background: var(--white); border: 1px solid var(--accent-light-tan); cursor: pointer; color: var(--text-muted); transition: all 0.25s ease; }
         .diff-button:hover { border-color: var(--primary-gold); }
-        .diff-button.active { background: var(--primary-brown); color: var(--primary-gold); border-color: var(--primary-brown); }
+        .diff-button.active { background: var(--color-accent); color: var(--color-on-accent); border-color: var(--color-accent); }
         .session-title { font-size: 24px; font-weight: 300; letter-spacing: 1px; color: var(--primary-brown); text-transform: uppercase; margin-bottom: 20px; }
         .progress-row { display: flex; gap: 24px; flex-wrap: wrap; font-size: 13px; color: var(--text-muted); font-weight: 600; margin-bottom: 10px; }
         .progress-row span { color: var(--primary-brown); }
@@ -149,7 +164,7 @@
         .ans-input.state-wrong { border-color: #b3452c; background: rgba(179, 69, 44, 0.08); color: #b3452c; }
         .choice-btn { padding: 12px 22px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; background: var(--white); border: 2px solid var(--accent-light-tan); color: var(--primary-brown); cursor: pointer; transition: all 0.25s ease; }
         .choice-btn:hover { border-color: var(--primary-gold); }
-        .choice-btn.selected { background: var(--primary-brown); color: var(--primary-gold); border-color: var(--primary-brown); }
+        .choice-btn.selected { background: var(--color-accent); color: var(--color-on-accent); border-color: var(--color-accent); }
         .choice-btn.correct-reveal { border-color: #2f7d4f; background: rgba(47, 125, 79, 0.1); color: #235c3c; }
         .choice-btn.wrong-reveal { border-color: #b3452c; background: rgba(179, 69, 44, 0.1); color: #8a3521; }
         .feedback-box { padding: 16px 20px; margin-bottom: 16px; font-size: 14px; line-height: 1.7; border-left: 3px solid; }
@@ -160,7 +175,7 @@
         .solution-box { padding: 16px 20px; margin-bottom: 16px; font-size: 14px; line-height: 1.8; background: var(--accent-light-tan); border-left: 3px solid var(--primary-brown); color: var(--text-dark); white-space: pre-line; }
         .action-row { display: flex; gap: 12px; flex-wrap: wrap; }
         .action-btn { padding: 12px 22px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; border: 2px solid transparent; transition: all 0.25s ease; }
-        .action-check { background: var(--primary-brown); color: var(--primary-gold); border-color: var(--primary-brown); }
+        .action-check { background: var(--color-accent); color: var(--color-on-accent); border-color: var(--color-accent); }
         .action-check:hover { background: transparent; color: var(--primary-brown); }
         .action-hint { background: var(--white); color: var(--primary-brown); border-color: var(--accent-light-tan); }
         .action-hint:hover { border-color: var(--primary-gold); }
