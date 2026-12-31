@@ -39,7 +39,7 @@
 .vector-lab button, .vector-lab select { font: inherit; padding: 10px 14px; border: 1px solid #64748d; border-radius: 6px; background: #fff; color: #061b31; cursor: pointer; }
 .vector-lab button:hover { background: #e5edf5; }
 .vector-lab button:focus-visible, .vector-lab input:focus-visible, .vector-lab select:focus-visible { outline: 3px solid #2f6fed; outline-offset: 3px; }
-.lab-slider { display: grid; grid-template-columns: 85px 1fr 38px; gap: 8px; align-items: center; margin: 12px 0; }
+.lab-slider { display: grid; grid-template-columns: 110px 1fr 38px; gap: 8px; align-items: center; margin: 12px 0; }
 .lab-slider input { width: 100%; accent-color: #0d1738; }
 .lab-equation { background: #f8fafd; padding: 16px; border-left: 4px solid #2f9e5c; font-size: 19px; line-height: 1.65; margin: 16px 0; }
 .lab-caption { line-height: 1.65; min-height: 80px; }
